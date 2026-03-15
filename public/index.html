@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Stats</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Stock Stats</h1>
+      <p class="subtitle">Current price, 52-week highs &amp; lows at a glance</p>
+    </header>
+
+    <section class="search-section">
+      <form id="searchForm" autocomplete="off">
+        <div class="input-group">
+          <input
+            type="text"
+            id="symbolInput"
+            placeholder="Enter symbol (e.g. AAPL, TSLA, MSFT)"
+            maxlength="20"
+            spellcheck="false"
+          />
+          <button type="submit">Search</button>
+        </div>
+        <div class="quick-symbols">
+          <span>Quick:</span>
+          <button type="button" class="chip" data-symbol="AAPL">AAPL</button>
+          <button type="button" class="chip" data-symbol="TSLA">TSLA</button>
+          <button type="button" class="chip" data-symbol="MSFT">MSFT</button>
+          <button type="button" class="chip" data-symbol="GOOGL">GOOGL</button>
+          <button type="button" class="chip" data-symbol="AMZN">AMZN</button>
+          <button type="button" class="chip" data-symbol="NVDA">NVDA</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results" class="results-section" hidden></section>
+
+    <div id="error" class="error-box" hidden></div>
+
+    <div id="loading" class="loading" hidden>
+      <div class="spinner"></div>
+      <span>Fetching data&hellip;</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
